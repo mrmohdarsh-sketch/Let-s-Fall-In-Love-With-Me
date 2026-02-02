@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #ffe6f0;
+  text-align: center;
+  font-family: Poppins, sans-serif;
+}
+
+/* Flowing emojis */
+.floating {
+  position: fixed;
+  bottom: -50px;
+  font-size: 30px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-120vh); opacity:0;}
+}
+
+/* Pages */
+.page {
+  display: none;
+  padding-top: 80px;
+}
+.active {
+  display: block;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: red;
+  color: white;
+  cursor: pointer;
+  margin-top: 30px;
+  box-shadow: 0 0 10px red;
+}
+
+/* Stylish Text */
+.big {
+  font-size: 50px;
+  color: red;
+  font-family: Pacifico, cursive;
+}
+.shayari {
+  font-size: 22px;
+  color: darkred;
+  font-family: Georgia, serif;
+  margin: 20px;
+}
+
+/* Stickman */
+.stickman {
+  position: fixed;
+  left: -200px;
+  bottom: 0;
+  font-size: 120px;
+  animation: walk 3s forwards;
+}
+@keyframes walk {
+  to {left: 20px;}
+}
+
+/* Banner */
+.banner {
+  font-size: 40px;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: red;
+  font-family: Pacifico;
+  display: inline-block;
+  box-shadow: 0 0 10px pink;
+}
+
+/* Big Love Screen */
+.finalLove {
+  font-size: 80px;
+  color: red;
+  font-family: Pacifico;
+  text-shadow: 0 0 20px pink;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Floating Emojis -->
+<script>
+setInterval(() => {
+  let f = document.createElement("div");
+  f.className = "floating";
+  let emojis = ["❤️","❣️","💕","💝","🌹"];
+  f.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = (Math.random()*3+5)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),8000);
+},200);
+</script>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="stickman">🧍‍♂️</div>
+  <div class="banner">I LOVE YOU</div><br>
+  <button onclick="nextPage(2)">I LOVE YOU TOO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="shayari">
+  CHAND TAARE PHOOL AUR KHUSHBU EK TARAF,<br>
+  SARI DUNIYA TERA AYINA TERA CHEHRA EK TARAF,<br>
+  EK TARAF HAI JAADU TONA TERI AANKHE EK TARAF
+  </div>
+
+  <!-- Pencil Eyes Drawing -->
+  <svg width="300" height="120">
+    <ellipse cx="80" cy="60" rx="50" ry="20" fill="none" stroke="black" stroke-width="2"/>
+    <circle cx="80" cy="60" r="8"/>
+    <ellipse cx="220" cy="60" rx="50" ry="20" fill="none" stroke="black" stroke-width="2"/>
+    <circle cx="220" cy="60" r="8"/>
+  </svg>
+
+  <br>
+  <button onclick="nextPage(3)">CHALO AAGE CHALTE HAIN</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="big">ARE!!! ITNA SHARMA KYU RAHI HO 🤭🤭</div>
+  <button onclick="nextPage(4)">MAIN NAHI SHARMA RAHI</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="shayari">
+  YEH JO TUM MUSKURA RAHI HO NA MEHSOOS HO RAHA HAI MUJHE,<br>
+  KYUNKI BADALON MEIN TUMHE HI DEKH RAHA HUUU
+  </div>
+  <button onclick="nextPage(5)">🤭</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="page5">
+  <div class="finalLove">I LOVE YOU 💕❣️❤️💝</div>
+</div>
+
+<script>
+function nextPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+</script>
+
+</body>
+</html>
